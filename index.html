@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Elite Cake Factory | Cakes, Puffs, Burgers & Celebration Items</title>
+  <meta name="description" content="Elite Cake Factory in Kurumawada Balaji Nagar, Jangaon offers custom cakes, egg puffs, curry puffs, chicken puffs, chicken burgers, cool drinks and celebration items.">
+  <meta name="keywords" content="Elite Cake Factory, Jangaon bakery, custom cakes, birthday cakes, egg puff, curry puff, chicken puff, chicken burger, cool drinks, celebration items">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root{
+      --brown:#2a1209; --brown2:#4b2414; --gold:#d8943d; --cream:#fff7ec;
+      --light:#fffaf2; --text:#24120b; --muted:#6f5143; --shadow:0 24px 70px rgba(42,18,9,.16);
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:radial-gradient(circle at top left,rgba(216,148,61,.18),transparent 28%),
+                 radial-gradient(circle at 85% 10%,rgba(141,63,47,.13),transparent 28%),
+                 linear-gradient(180deg,#fff7ec,#fffaf2);
+      color:var(--text);letter-spacing:-.2px;overflow-x:hidden
+    }
+    .topbar{
+      width:min(1180px,calc(100% - 34px));position:fixed;top:18px;left:50%;transform:translateX(-50%);
+      z-index:1000;background:rgba(42,18,9,.80);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.32);
+      border-radius:26px;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;
+      box-shadow:0 20px 55px rgba(42,18,9,.28)
+    }
+    .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+    .brand-mark{width:46px;height:46px;border-radius:18px;background:linear-gradient(135deg,var(--gold),#ffd795);display:grid;place-items:center;font-size:24px;box-shadow:0 0 28px rgba(216,148,61,.58);animation:pulseGlow 2.6s ease-in-out infinite}
+    .brand strong{display:block;font-family:Georgia,serif;font-size:24px;letter-spacing:-.7px;line-height:1}
+    .brand span{color:#f6cf96;font-size:11px;letter-spacing:3.5px;font-weight:800}
+    nav{display:flex;gap:22px;align-items:center}
+    nav a{color:white;text-decoration:none;font-size:14px;font-weight:750;position:relative}
+    nav a:after{content:"";position:absolute;left:0;bottom:-7px;width:0;height:2px;background:#ffd795;transition:.28s}
+    nav a:hover:after{width:100%}
+    .nav-cta{background:linear-gradient(135deg,var(--gold),#ffc878);color:#281006!important;padding:12px 18px;border-radius:18px;box-shadow:0 12px 30px rgba(216,148,61,.36)}
+    .nav-cta:after{display:none}
+    .hero{
+      min-height:100vh;position:relative;display:grid;place-items:center;padding:130px 7% 80px;overflow:hidden;
+      background:linear-gradient(100deg,rgba(35,12,5,.92),rgba(55,22,10,.68),rgba(55,22,10,.25)),
+      url("https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1800&q=80");
+      background-size:cover;background-position:center
+    }
+    .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 18%,rgba(255,215,149,.34),transparent 22%),radial-gradient(circle at 25% 80%,rgba(255,255,255,.12),transparent 24%)}
+    .floating-badge{position:absolute;right:8%;bottom:16%;width:160px;height:160px;border-radius:50%;display:grid;place-items:center;color:#2a1209;background:rgba(255,215,149,.88);font-size:62px;box-shadow:0 30px 80px rgba(0,0,0,.22);animation:floatingCake 5s ease-in-out infinite}
+    .hero-inner{width:min(1180px,100%);display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:center;position:relative;z-index:1}
+    .hero-content{color:white;animation:heroIn 1.05s ease forwards}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);padding:10px 16px;border-radius:999px;margin-bottom:22px;font-weight:850;color:#ffdfa9;backdrop-filter:blur(10px)}
+    h1{font-family:Georgia,serif;font-size:clamp(46px,7vw,86px);line-height:.98;letter-spacing:-2.8px;margin-bottom:24px}
+    h1 span{color:#ffd795;text-shadow:0 0 30px rgba(255,215,149,.58)}
+    .hero p{color:#fff2df;font-size:20px;line-height:1.75;max-width:680px;margin-bottom:28px}
+    .quote-card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:20px;border-radius:24px;max-width:620px;margin:22px 0 28px;backdrop-filter:blur(12px);color:#ffe6bf;font-weight:800;line-height:1.55}
+    .hero-actions,.contact-actions{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 23px;border-radius:999px;text-decoration:none;font-weight:900;transition:.28s;position:relative;overflow:hidden;border:0}
+    .btn-primary{background:linear-gradient(135deg,var(--gold),#ffc878);color:#2a1209;box-shadow:0 16px 34px rgba(216,148,61,.38)}
+    .btn-secondary{background:rgba(255,255,255,.11);color:white;border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px)}
+    .btn:hover{transform:translateY(-5px) scale(1.035);box-shadow:0 20px 44px rgba(42,18,9,.22)}
+    .btn:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent,rgba(255,255,255,.46),transparent);transform:translateX(-120%);transition:.62s}
+    .btn:hover:after{transform:translateX(120%)}
+    .hero-panel{background:rgba(255,250,242,.88);border:1px solid rgba(255,255,255,.42);border-radius:34px;padding:22px;box-shadow:0 32px 90px rgba(0,0,0,.23);backdrop-filter:blur(18px);animation:softFloat 5s ease-in-out infinite}
+    .hero-panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .mini-card{min-height:154px;border-radius:24px;overflow:hidden;position:relative;background-size:cover;background-position:center}
+    .mini-card:first-child{grid-column:span 2;min-height:220px}
+    .mini-card span{position:absolute;left:14px;bottom:14px;background:rgba(42,18,9,.82);color:white;padding:9px 12px;border-radius:999px;font-weight:900;font-size:13px;backdrop-filter:blur(8px)}
+    .section{padding:92px 7%}
+    .section-title{text-align:center;margin-bottom:50px}
+    .section-title h2{font-family:Georgia,serif;font-size:clamp(34px,5vw,56px);letter-spacing:-1.8px;margin-bottom:13px;color:var(--brown)}
+    .section-title p{color:var(--muted);max-width:780px;margin:auto;font-size:18px;line-height:1.75}
+    .line{width:86px;height:4px;background:linear-gradient(90deg,var(--gold),#8d3f2f);border-radius:999px;margin:18px auto 0}
+    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;width:min(1180px,100%);margin:auto}
+    .item-card{background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.8);border-radius:30px;overflow:hidden;box-shadow:var(--shadow);transition:.35s;backdrop-filter:blur(16px)}
+    .item-card:hover{transform:translateY(-16px) rotate(-.7deg) scale(1.025);box-shadow:0 34px 84px rgba(42,18,9,.22)}
+    .item-img{height:240px;background-size:cover;background-position:center;transition:.6s}
+    .item-card:hover .item-img{transform:scale(1.1)}
+    .item-body{padding:25px}
+    .item-body h3{font-size:24px;letter-spacing:-.6px;margin-bottom:10px;color:var(--brown)}
+    .item-body p{color:var(--muted);line-height:1.65;font-size:15.5px}
+    .pill{display:inline-flex;margin-top:18px;padding:9px 14px;border-radius:999px;background:#fff0d7;color:#8a4c13;font-weight:900;font-size:13px}
+    .celebration{background:radial-gradient(circle at 12% 10%,rgba(216,148,61,.20),transparent 28%),linear-gradient(135deg,#fff0dc,#fffaf2)}
+    .celebration-wrap{width:min(1180px,100%);margin:auto;display:grid;grid-template-columns:.95fr 1.05fr;gap:34px;align-items:center}
+    .celebration-photo{min-height:560px;border-radius:34px;background:linear-gradient(rgba(0,0,0,.08),rgba(0,0,0,.08)),url("https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1000&q=80");background-size:cover;background-position:center;box-shadow:0 30px 86px rgba(42,18,9,.2);animation:softFloat 5.5s ease-in-out infinite}
+    .celebration-content{background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.8);border-radius:34px;padding:42px;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+    .celebration-content h2{font-family:Georgia,serif;font-size:clamp(34px,5vw,58px);letter-spacing:-1.8px;line-height:1.05;margin-bottom:20px;color:var(--brown)}
+    .celebration-content p{color:var(--muted);font-size:18px;line-height:1.75;margin-bottom:18px}
+    .quote{border-left:4px solid var(--gold);padding:18px 20px;background:#fff6e9;border-radius:18px;color:#552a19;font-weight:900;margin:23px 0;line-height:1.6}
+    .celebration-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:26px}
+    .celebration-list div{background:#fff7ed;border:1px solid rgba(216,148,61,.22);border-radius:18px;padding:15px;font-weight:900;color:#472014;transition:.25s}
+    .celebration-list div:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(42,18,9,.12)}
+    .contact{background:linear-gradient(135deg,rgba(42,18,9,.96),rgba(72,34,18,.94)),url("https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1600&q=80");background-size:cover;background-position:center;color:white;position:relative;overflow:hidden}
+    .contact-card{width:min(980px,100%);margin:auto;text-align:center;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:34px;padding:48px;backdrop-filter:blur(14px);box-shadow:0 28px 80px rgba(0,0,0,.24)}
+    .contact-card h2{font-family:Georgia,serif;font-size:clamp(34px,5vw,56px);color:#ffd795;letter-spacing:-1.5px;margin-bottom:16px}
+    .contact-card p{color:#fff0da;line-height:1.8;font-size:18px;margin:7px 0}
+    .contact-actions{justify-content:center;margin-top:30px}
+    footer{background:#1b0904;color:#fff4e5;text-align:center;padding:24px 16px;font-weight:700}
+    .reveal{opacity:0;transform:translateY(80px) scale(.96);transition:.9s}
+    .reveal.active{opacity:1;transform:translateY(0) scale(1)}
+    @keyframes heroIn{from{opacity:0;transform:translateX(-80px) scale(.96)}to{opacity:1;transform:translateX(0) scale(1)}}
+    @keyframes pulseGlow{0%,100%{box-shadow:0 0 18px rgba(216,148,61,.45)}50%{box-shadow:0 0 36px rgba(255,215,149,.95)}}
+    @keyframes floatingCake{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-22px) rotate(7deg)}}
+    @keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    @media(max-width:1000px){.hero-inner,.celebration-wrap{grid-template-columns:1fr}.menu-grid{grid-template-columns:repeat(2,1fr)}.floating-badge{display:none}}
+    @media(max-width:760px){.topbar{position:static;width:100%;border-radius:0;transform:none;left:auto;top:auto;flex-direction:column;gap:16px}nav{flex-wrap:wrap;justify-content:center;gap:16px}.hero{padding:58px 6%;text-align:center}.hero-actions{justify-content:center}.hero-panel-grid,.menu-grid,.celebration-list{grid-template-columns:1fr}.mini-card:first-child{grid-column:auto}.section{padding:66px 6%}.celebration-photo{min-height:360px}.celebration-content,.contact-card{padding:28px 22px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home"><div class="brand-mark">🎂</div><div><strong>Elite Cake Factory</strong><span>JANGAON</span></div></a>
+    <nav>
+      <a href="#menu">Menu</a><a href="#celebrations">Celebrations</a><a href="#visit">Visit</a>
+      <a class="nav-cta" href="https://wa.me/919010632388?text=Hello%20Elite%20Cake%20Factory,%20I%20want%20to%20place%20an%20order" target="_blank">Order on WhatsApp</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="floating-badge">🍰</div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <span class="eyebrow">🎂 Premium Cakes • Puffs • Burgers • Cool Drinks</span>
+        <h1>Elite Cake Factory<br><span>Fresh Bakes for Every Celebration</span></h1>
+        <p>Fresh cakes, egg puffs, curry puffs, chicken puffs, chicken burgers, cool drinks, bread, and celebration items — all in one place at Elite Cake Factory, Jangaon.</p>
+        <div class="quote-card">“For celebration custom cakes, birthday moments, and fresh bakery favorites — visit Elite Cake Factory. Free delivery within 25 km.”</div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wa.me/919010632388?text=Hello%20Elite%20Cake%20Factory,%20I%20want%20to%20place%20an%20order" target="_blank">Order Now</a>
+          <a class="btn btn-secondary" href="#menu">Explore Menu</a>
+          <a class="btn btn-secondary" href="#visit">Free Delivery Within 25 km</a>
+          <a class="btn btn-secondary" href="tel:+919010632388">Call +91 90106 32388</a>
+        </div>
+      </div>
+      <div class="hero-panel"><div class="hero-panel-grid">
+        <div class="mini-card" style="background-image:url('https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=900&q=80')"><span>Custom Cakes</span></div>
+        <div class="mini-card" style="background-image:url('egg-puff.jpeg')"><span>Egg Puff</span></div>
+        <div class="mini-card" style="background-image:url('https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=900&q=80')"><span>Chicken Burger</span></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="menu">
+    <div class="section-title"><h2>Fresh Menu Available</h2><p>Premium bakery taste with fresh cakes, puffs, burgers, cool drinks, bread, and celebration products.</p><div class="line"></div></div>
+    <div class="menu-grid">
+      <div class="item-card"><div class="item-img" style="background-image:url('https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=900&q=80')"></div><div class="item-body"><h3>All Kind of Cakes</h3><p>Chocolate, vanilla, black forest, red velvet, fruit cakes, custom birthday cakes, and special occasion designs.</p><span class="pill">Custom Orders Available</span></div></div>
+      <div class="item-card"><div class="item-img" style="background-image:url('egg-puff.jpeg')"></div><div class="item-body"><h3>Egg Puff</h3><p>Golden crispy Indian-style egg puff with spicy bakery filling, perfect for evening snacks.</p><span class="pill">Hot & Fresh</span></div></div>
+      <div class="item-card"><div class="item-img" style="background-image:url('curry-puff.webp')"></div><div class="item-body"><h3>Curry Puff</h3><p>Fresh curry puffs with flavorful masala filling, ideal for tea-time and small party orders.</p><span class="pill">Bakery Favorite</span></div></div>
+      <div class="item-card"><div class="item-img" style="background-image:url('chicken-puff.jpeg')"></div><div class="item-body"><h3>Chicken Puff</h3><p>Crispy outside, tasty chicken filling inside — fresh chicken puffs prepared for snack lovers.</p><span class="pill">Available</span></div></div>
+      <div class="item-card"><div class="item-img" style="background-image:url('https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=900&q=80')"></div><div class="item-body"><h3>Chicken Burgers</h3><p>Soft bun, tasty chicken patty, fresh fillings, and bakery-style flavor for quick bites.</p><span class="pill">Fresh Bites</span></div></div>
+      <div class="item-card"><div class="item-img" style="background-image:url('cool-drinks.jpg')"></div><div class="item-body"><h3>Cool Drinks</h3><p>Refreshing cool drinks and chilled beverages available with snacks, puffs, burgers, and cakes.</p><span class="pill">Chilled Drinks</span></div></div>
+    </div>
+  </section>
+
+  <section class="section celebration reveal" id="celebrations">
+    <div class="celebration-wrap">
+      <div class="celebration-photo"></div>
+      <div class="celebration-content">
+        <h2>Celebration Cakes & Party Items</h2>
+        <p>Planning a birthday, anniversary, family function, or surprise celebration? Elite Cake Factory prepares fresh custom cakes and celebration items for your special moments.</p>
+        <div class="quote">“Make your celebration sweeter — visit Elite Cake Factory for custom cakes, birthday items, and fresh bakery favorites.”</div>
+        <p>Please place custom cake orders before your celebration day for names, themes, colors, flavors, toppers, candles, and party add-ons.</p>
+        <div class="celebration-list">
+          <div>🎂 Birthday Cakes</div><div>🎉 Celebration Items</div><div>🕯️ Candles & Toppers</div><div>🍰 Custom Cake Orders</div><div>🥐 Puff Party Orders</div><div>🥤 Cool Drinks</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact reveal" id="visit">
+    <div class="contact-card">
+      <h2>Visit Elite Cake Factory</h2>
+      <p><strong>Address:</strong> 2-5-37, Kurumawada Balaji Nagar, Jangaon</p>
+      <p><strong>Phone / WhatsApp:</strong> +91 90106 32388</p>
+      <p><strong>Available:</strong> Cakes, egg puffs, curry puffs, chicken puffs, chicken burgers, cool drinks, bread, and celebration items.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="https://wa.me/919010632388?text=Hello%20Elite%20Cake%20Factory,%20I%20want%20to%20place%20an%20order" target="_blank">Order on WhatsApp</a>
+        <a class="btn btn-secondary" href="tel:+919010632388">Call Now</a>
+        <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=2-5-37%20Kurumawada%20Balaji%20Nagar%20Jangaon%20Elite%20Cake%20Factory" target="_blank">Open in Maps</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Elite Cake Factory. Premium cakes, puffs, burgers, cool drinks, and celebration items in Jangaon.</footer>
+  <script>
+    const revealElements=document.querySelectorAll(".reveal");
+    function revealOnScroll(){revealElements.forEach((element)=>{const windowHeight=window.innerHeight;const elementTop=element.getBoundingClientRect().top;if(elementTop<windowHeight-120){element.classList.add("active");}});}
+    window.addEventListener("scroll",revealOnScroll);revealOnScroll();
+  </script>
+</body>
+</html>
